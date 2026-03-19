@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Preliminary Papers</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 90%;
+    max-width: 400px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #334155;
+}
+
+.search-box {
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 10px;
+    width: 180px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+embed {
+    width: 95%;
+    height: 500px;
+    border-radius: 10px;
+    background: white;
+}
+
+.original-btn {
+    margin-top: 10px;
+    background: #22c55e;
+}
+</style>
+</head>
+
+<body>
+
+<header>📘 Preliminary Class 10 Papers</header>
+
+<div class="container">
+
+<div class="search-box">
+    <input type="number" id="pageInput" placeholder="Page no">
+    <button onclick="goToPage()">Go</button>
+</div>
+
+<div class="buttons">
+<button onclick="openPage(6)">Maths (6-9)</button>
+<button onclick="openPage(1)">Physics (1-5)</button>
+<button onclick="openPage(27)">Biology (27-30)</button>
+<button onclick="openPage(23)">Geography (23-26)</button>
+<button onclick="openPage(20)">English Language (20-22)</button>
+<button onclick="openPage(17)">English Literature (17-19)</button>
+<button onclick="openPage(10)">Hindi (10-12)</button>
+<button onclick="openPage(13)">Robotics (13-16)</button>
+</div>
+
+<embed id="pdfViewer" src="Preliminary_Class10.pdf#page=1" type="application/pdf">
+
+<button class="original-btn" onclick="showOriginal()">Show Full PDF</button>
+
+</div>
+
+<script>
+function openPage(page) {
+    let url = "Preliminary_Class10.pdf#page=" + page;
+    let viewer = document.getElementById("pdfViewer");
+
+    viewer.src = url;
+
+    // fallback for mobile browsers
+    setTimeout(() => {
+        if (!viewer.src.includes("Preliminary_Class10.pdf")) {
+            window.open(url, "_blank");
+        }
+    }, 800);
+}
+
+function goToPage() {
+    let page = document.getElementById("pageInput").value;
+    if (page && page > 0) {
+        openPage(page);
+    } else {
+        alert("Enter valid page number");
+    }
+}
+
+function showOriginal() {
+    let url = "Preliminary_Class10.pdf";
+    document.getElementById("pdfViewer").src = url;
+
+    // fallback
+    setTimeout(() => {
+        window.open(url, "_blank");
+    }, 800);
+}
+</script>
+
+</body>
+</html>
